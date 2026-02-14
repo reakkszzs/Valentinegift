@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Pictures</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{
+    min-height:100%;
+    background:#7a2e1e;
+    display:flex;align-items:flex-start;justify-content:center;
+    padding:24px 14px 36px;
+    font-family:'Nunito',sans-serif;
+  }
+
+  .card{
+    background-color:#f8f4ef;
+    background-image:
+      linear-gradient(rgba(160,140,120,.14) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(160,140,120,.14) 1px,transparent 1px);
+    background-size:38px 38px;
+    border-radius:18px;
+    width:min(730px,96vw);
+    padding:28px 22px 26px;
+    box-shadow:0 6px 40px rgba(0,0,0,.4);
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(5, 1fr); /* 5 Kolom sama rata */
+    gap:10px;
+  }
+
+  .col{display:flex;flex-direction:column;gap:10px;}
+
+  .frame{
+    display:flex;flex-direction:column;
+    border:2px solid #8b3020;
+    border-radius:2px;
+    overflow:hidden;
+    background:#fff;
+  }
+
+  .pic{
+    width:100%;
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(180deg, #8ecde8 0%, #aad8f0 44%, #6ab86a 44%, #4a9e4a 100%);
+    flex-shrink:0;
+  }
+
+  .pic img{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    object-fit:cover;z-index:2;display:block;
+  }
+
+  .lbl{
+    background:#8b3020;
+    color:#fff;
+    font-size:7px;font-weight:900;
+    letter-spacing:1px;text-transform:uppercase;
+    text-align:center;padding:5px 2px 4px;flex-shrink:0;
+  }
+
+  /* Tinggi Foto */
+  .col-1 .pic, .col-5 .pic { height: 115px; }
+  .col-2 .pic, .col-4 .pic { height: 96px;  }
+  .col-3-bot .pic          { height: 76px;  }
+
+  /* Styling Caption Box Baru */
+  .caption-box {
+    background: #fff;
+    border: 1.5px solid #ccc;
+    border-radius: 3px;
+    padding: 5px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px; /* Biar sejajar sama frame lain */
+    box-shadow: 0 1px 3px rgba(0,0,0,.08);
+  }
+
+  .caption-text {
+    font-size: 9px;
+    font-weight: 800;
+    color: #8b3020;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .col-3-bot-wrap{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  }
+
+  .back{
+    display:block;text-align:center;
+    margin-top:20px;color:#7a2e1e;
+    font-weight:800;font-size:13px;text-decoration:none;
+  }
+  .back:hover{text-decoration:underline;}
+
+  @media(max-width:460px){
+    .grid{grid-template-columns:repeat(3,1fr);}
+  }
+</style>
+</head>
+<body>
+<div class="card">
+<div class="grid">
+
+  <div class="col col-1">
+    <div class="frame"><div class="pic"><img src="img/foto1.jpg" onerror="this.style.display='none'"/></div><div class="lbl">Moment 1</div></div>
+    <div class="frame"><div class="pic"><img src="img/foto2.jpg" onerror="this.style.display='none'"/></div><div class="lbl">Moment 2</div></div>
+  </div>
+
+  <div class="col col-2">
+    <div class="frame"><div class="pic"><img src="img/foto3.jpg" onerror="this.style.display='none'"/></div><div class="lbl">Moment 3</div></div>
+    <div class="frame"><div class="pic"><img src="img/foto4.jpg" onerror="this.style.display='none'"/></div><div class="lbl">Moment 4</div></div>
+  </div>
+
+  <div class="col">
+    <div class="caption-box">
+      <span class="caption-text">OUR MEMORIES</span>
+    </div>
+    <div class="frame">
+  <div class="pic" style="height:115px; background:#000;">
+    <video 
+      src="vid/vid1.mp4" 
+      style="width:100%; height:100%; object-fit:cover;" 
+      autoplay 
+      muted 
+      loop 
+      playsinline>
+    </video>
+  </div>
+  <div class="lbl">Highlight</div>
+</div>
+    <div class="col-3-bot-wrap">
+      <div class="frame col-3-bot"><div class="pic"><img src="img/foto6.jpg" onerror="this.style.display='none'"/></div><div class="lbl">Mini 1</div></div>
+      <div class="frame col-3-bot"><div class="pic"><img src="img/foto7.jpg" onerror="this.style.display='none'"/></div><div class="lbl">Mini 2</div></div>
+    </div>
+  </div>
+
+  <div class="col col-4">
+    <div class="frame"><div class="pic"><img src="img/foto8.jpg" onerror="this.style.display='none'"/></div><div class="lbl">Moment 5</div></div>
+    <div class="frame"><div class="pic"><img src="img/foto9.jpg" onerror="this.style.display='none'"/></div><div class="lbl">Moment 6</div></div>
+  </div>
+
+  <div class="col col-5">
+    <div class="frame"><div class="pic"><img src="img/foto10.jpg" onerror="this.style.display='none'"/></div><div class="lbl">Moment 7</div></div>
+    <div class="frame"><div class="pic"><img src="img/foto11.jpg" onerror="this.style.display='none'"/></div><div class="lbl">Moment 8</div></div>
+  </div>
+
+</div>
+<a class="back" href="surprise.html">← Back</a>
+</div>
+
+<audio id="myAudio" loop>
+  <source src="music/music1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const audio = document.getElementById("myAudio");
+
+  // 1. CEK MEMORI: Ambil detik terakhir lagu dari browser
+  const savedTime = localStorage.getItem("audioTime");
+  if (savedTime) {
+    audio.currentTime = savedTime;
+  }
+
+  // 2. SIMPAN POSISI: Tiap 1 detik, catat posisi lagu
+  setInterval(() => {
+    if (!audio.paused) {
+      localStorage.setItem("audioTime", audio.currentTime);
+    }
+  }, 1000);
+
+  // 3. JALANKAN: Musik mulai pas user klik di mana saja (Syarat Browser)
+  document.addEventListener('click', function() {
+    if (audio.paused) {
+      audio.volume = 0.5; // Volume 50%
+      audio.play().catch(err => console.log("Musik belum bisa jalan: ", err));
+    }
+  }, { once: true });
+</script>
+</body>
+</html>

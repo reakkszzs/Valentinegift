@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Love Letter</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  min-height:100%;
+  background:#7a2e1e;
+  display:flex;align-items:center;justify-content:center;
+  padding:28px 16px;
+  font-family:'Nunito',sans-serif;
+}
+/* Outer card — WHITE background like in screenshot */
+.card{
+  background:#fff;
+  border-radius:20px;
+  padding:32px 36px 32px;
+  width:min(720px,94vw);
+  box-shadow:0 6px 40px rgba(0,0,0,.4);
+}
+.inner{
+  display:grid;
+  grid-template-columns:1fr 200px;
+  gap:24px;
+  align-items:start;
+}
+
+/* LEFT: letter text */
+.txt h2{
+  font-weight:800;
+  font-size:16px;
+  color:#1a1a1a;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  margin-bottom:14px;
+  line-height:1.3;
+}
+.txt p{
+  font-size:12px;
+  line-height:1.85;
+  color:#2a2a2a;
+  font-weight:400;
+  margin-bottom:13px;
+}
+.txt .sign{
+  font-size:12px;
+  color:#2a2a2a;
+  font-style:italic;
+  text-decoration:underline;
+}
+
+/* RIGHT: illustration */
+.art{display:flex;align-items:flex-start;justify-content:center;}
+.art svg{width:100%;max-width:200px;}
+
+/* Back */
+.back{
+  display:block;text-align:center;
+  margin-top:22px;color:#7a2e1e;
+  font-weight:800;font-size:13px;text-decoration:none;
+}
+.back:hover{text-decoration:underline;}
+
+@media(max-width:500px){
+  .inner{grid-template-columns:1fr;}
+  .art{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="inner">
+
+    <!-- Letter text -->
+    <div class="txt">
+      <h2>Happy Hearts Day, My Love!</h2>
+      <p>Today we celebrate us, the love we share and the beautiful connection that makes my heart feel at home. From the way your presence instantly comforts me to the love you give so effortlessly, you make every ordinary day feel special. Being with you fills my life with warmth, laughter, and a kind of happiness I never knew I needed. Every moment we share, big or small, is a reminder of how lucky I am to love and be loved by you. With you, even the simplest days feel extraordinary.</p>
+      <p>On this day of love, I want you to know how deeply you mean to me. I promise to keep choosing you, loving you, and holding your hand through every season that comes our way. Thank you for being my heart's favorite place, my constant, and my greatest gift. Here is to our love today and to all the moments we will continue to create together. No matter where life takes us, my heart will always belong to you.</p>
+      <p>-aksel</p>
+      <span class="sign">Sincerely yours, The love of your life ♡:)</span>
+    </div>
+
+    <!-- RIGHT: Valentine clipart illustration -->
+    <div class="art">
+      <svg viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg">
+
+        <g transform="translate(0, 5)"> <path d="M90 38 C90 38 70 24 70 14 C70 7 76 4 90 14 C104 4 110 7 110 14 C110 24 90 38 90 38Z" fill="#e74c3c"/>
+            <text x="90" y="18" text-anchor="middle" fill="#fff" font-size="5" font-weight="800" font-family="Nunito,sans-serif">Happy</text>
+            <text x="90" y="24" text-anchor="middle" fill="#fff" font-size="4.5" font-weight="800" font-family="Nunito,sans-serif">Valentine's</text>
+            <text x="90" y="30" text-anchor="middle" fill="#fff" font-size="4.5" font-weight="700" font-family="Nunito,sans-serif">Day!</text>
+            <line x1="90" y1="38" x2="90" y2="80" stroke="#c0392b" stroke-width="1" stroke-dasharray="3,2"/>
+        </g>
+
+        <g transform="translate(0, -10)">
+            <path d="M62 165 L56 230 Q56 250 90 255 Q124 250 124 230 L118 165Z" fill="rgba(200,220,240,.5)" stroke="#aac8e0" stroke-width="1.5"/>
+            <rect x="54" y="158" width="72" height="13" rx="6.5" fill="rgba(180,210,240,.6)" stroke="#aac8e0" stroke-width="1"/>
+            <rect x="54" y="174" width="72" height="8" rx="0" fill="#e74c3c" opacity=".7"/>
+            <path d="M90 174 C90 174 78 180 72 174 C66 168 72 162 80 166 C85 168 88 172 90 174Z" fill="#e74c3c"/>
+            <path d="M90 174 C90 174 102 180 108 174 C114 168 108 162 100 166 C95 168 92 172 90 174Z" fill="#e74c3c"/>
+            <ellipse cx="90" cy="174" rx="8" ry="6" fill="#c0392b"/>
+            <line x1="78" y1="158" x2="66" y2="110" stroke="#2d6e2d" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="88" y1="158" x2="84" y2="98"  stroke="#2d6e2d" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="98" y1="158" x2="110" y2="108" stroke="#2d6e2d" stroke-width="2.5" stroke-linecap="round"/>
+            <g transform="translate(66,102)"><circle cx="-9" cy="0" r="9" fill="#c0392b"/><circle cx="0" cy="0" r="10" fill="#e74c3c"/><circle cx="0" cy="0" r="5" fill="#9b1c1c"/></g>
+            <g transform="translate(90,90)"><circle cx="-11" cy="0" r="11" fill="#c0392b"/><circle cx="0" cy="0" r="12" fill="#e74c3c"/><circle cx="0" cy="0" r="6" fill="#9b1c1c"/></g>
+            <g transform="translate(114,102)"><circle cx="9" cy="0" r="9" fill="#c0392b"/><circle cx="0" cy="0" r="10" fill="#e74c3c"/><circle cx="0" cy="0" r="5" fill="#9b1c1c"/></g>
+        </g>
+
+        <g transform="translate(25, -20)">
+            <circle cx="120" cy="260" r="22" fill="#f0ece6"/> <circle cx="120" cy="235" r="18" fill="#f0ece6"/> <circle cx="105" cy="225" r="8" fill="#f0ece6"/> <circle cx="135" cy="225" r="8" fill="#f0ece6"/> <ellipse cx="120" cy="242" rx="7" ry="5" fill="#e0d8d0"/> <circle cx="114" cy="235" r="2" fill="#1a1a1a"/> <circle cx="126" cy="235" r="2" fill="#1a1a1a"/> <circle cx="120" cy="239" r="2.5" fill="#7a3020"/> </g>
+
+        <g transform="translate(115, 255) scale(0.9)">
+            <path d="M30 35 C30 35 10 25 10 15 C10 5 18 0 30 10 C42 0 50 5 50 15 C50 25 30 35 30 35Z" fill="#c0392b"/>
+            <rect x="18" y="10" width="24" height="14" rx="3" fill="#8b3020"/>
+            <text x="30" y="20" text-anchor="middle" fill="#fff" font-size="6" font-weight="800">CHOCO</text>
+        </g>
+
+      </svg>
+    </div>
+  </div>
+  <a class="back" href="surprise.html">← Back</a>
+</div>
+
+<audio id="myAudio" loop>
+  <source src="music/music1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const audio = document.getElementById("myAudio");
+
+  // 1. CEK MEMORI: Ambil detik terakhir lagu dari browser
+  const savedTime = localStorage.getItem("audioTime");
+  if (savedTime) {
+    audio.currentTime = savedTime;
+  }
+
+  // 2. SIMPAN POSISI: Tiap 1 detik, catat posisi lagu
+  setInterval(() => {
+    if (!audio.paused) {
+      localStorage.setItem("audioTime", audio.currentTime);
+    }
+  }, 1000);
+
+  // 3. JALANKAN: Musik mulai pas user klik di mana saja (Syarat Browser)
+  document.addEventListener('click', function() {
+    if (audio.paused) {
+      audio.volume = 0.5; // Volume 50%
+      audio.play().catch(err => console.log("Musik belum bisa jalan: ", err));
+    }
+  }, { once: true });
+</script>
+</body>
+</html>

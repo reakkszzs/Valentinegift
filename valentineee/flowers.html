@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Flowers & Music</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet"/>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{
+    min-height:100%;
+    background:#7a2e1e;
+    display:flex;align-items:center;justify-content:center;
+    padding:28px 16px;
+    font-family:'Nunito',sans-serif;
+  }
+  .card{
+    background:#fff;
+    border-radius:20px;
+    padding:28px;
+    width:min(680px,94vw);
+    box-shadow:0 6px 40px rgba(0,0,0,.4);
+  }
+  .row{
+    display:grid;
+    grid-template-columns:1fr 1.6fr;
+    gap:18px;
+    align-items:stretch;
+  }
+
+  /* LEFT — Box Bunga */
+  .vase-box{
+    background:#f0c0a8;
+    border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    padding:16px 12px;
+    min-height:280px;
+  }
+  .vase-box svg{width:100%;max-width:200px;display:block;}
+
+  /* RIGHT — Player */
+  .player{
+    background:#7a2e1e;
+    border-radius:14px;
+    overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+
+  /* Wrapper Video & Thumbnail */
+  .video-wrapper { 
+    position: relative; 
+    width: 100%; 
+    aspect-ratio: 16/9; 
+    background: #000; 
+    overflow: hidden; 
+  }
+  
+  #player { width: 100%; height: 100%; border: none; }
+
+  /* Overlay Thumbnail */
+  #thumb-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover; background-position: center;
+    z-index: 10; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity 0.3s;
+  }
+  
+  .play-hint { 
+    background: rgba(192, 57, 43, 0.9); 
+    color: white; width: 60px; height: 60px; 
+    border-radius: 50%; display: flex; 
+    align-items: center; justify-content: center; 
+    font-size: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); 
+  }
+
+  /* Bar Kontrol */
+  .player-bar{
+    background:#8b3020;
+    padding:12px 14px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .player-title{color:#fff;font-weight:800;font-size:13px;margin-bottom:2px;}
+  .player-controls{display:flex;align-items:center;justify-content:center;gap:14px;}
+  .player-controls button{background:none;border:none;color:#fff;cursor:pointer;font-size:14px;opacity:.85;}
+  .player-controls .play-btn{
+    background:#c0392b;border-radius:50%;
+    width:36px;height:36px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .progress{height:4px;background:rgba(255,255,255,.25);border-radius:4px;}
+  .progress-fill{height:100%;width:0%;background:rgba(255,255,255,.7);border-radius:4px;transition: width 0.2s;}
+
+  .back{display:block;text-align:center;margin-top:20px;color:#7a2e1e;font-weight:800;font-size:13px;text-decoration:none;}
+
+  @media(max-width:480px){
+    .row{grid-template-columns:1fr;}
+    .vase-box{min-height:220px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="row">
+    <!-- LEFT: Flower vase illustration -->
+    <div class="vase-box">
+      <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- ── BIG WHITE CLOUD-PUFF FLOWERS (top) ── -->
+        <!-- These are the big fluffy white flowers in the screenshot -->
+        <!-- Left big cloud flower -->
+        <g transform="translate(62,70)">
+          <circle cx="-18" cy="8"  r="20" fill="#fff"/>
+          <circle cx="18"  cy="8"  r="20" fill="#fff"/>
+          <circle cx="0"   cy="-8" r="20" fill="#fff"/>
+          <circle cx="-12" cy="20" r="18" fill="#fff"/>
+          <circle cx="12"  cy="20" r="18" fill="#fff"/>
+          <circle cx="0"   cy="5"  r="16" fill="#fff"/>
+          <!-- outline/shadow -->
+          <circle cx="-18" cy="8"  r="20" fill="none" stroke="rgba(0,0,0,.06)" stroke-width="1"/>
+          <circle cx="18"  cy="8"  r="20" fill="none" stroke="rgba(0,0,0,.06)" stroke-width="1"/>
+          <circle cx="0"   cy="-8" r="20" fill="none" stroke="rgba(0,0,0,.06)" stroke-width="1"/>
+        </g>
+        <!-- Right big cloud flower -->
+        <g transform="translate(138,65)">
+          <circle cx="-16" cy="10" r="19" fill="#fff"/>
+          <circle cx="16"  cy="10" r="19" fill="#fff"/>
+          <circle cx="0"   cy="-6" r="19" fill="#fff"/>
+          <circle cx="-10" cy="22" r="17" fill="#fff"/>
+          <circle cx="10"  cy="22" r="17" fill="#fff"/>
+          <circle cx="0"   cy="6"  r="15" fill="#fff"/>
+          <circle cx="-16" cy="10" r="19" fill="none" stroke="rgba(0,0,0,.06)" stroke-width="1"/>
+          <circle cx="16"  cy="10" r="19" fill="none" stroke="rgba(0,0,0,.06)" stroke-width="1"/>
+        </g>
+        <!-- Center cloud flower (slightly behind) -->
+        <g transform="translate(100,58)">
+          <circle cx="-14" cy="10" r="18" fill="#f0f0f0"/>
+          <circle cx="14"  cy="10" r="18" fill="#f0f0f0"/>
+          <circle cx="0"   cy="-6" r="18" fill="#f0f0f0"/>
+          <circle cx="0"   cy="6"  r="14" fill="#f0f0f0"/>
+        </g>
+
+        <!-- ── STEMS ── -->
+        <line x1="80"  y1="175" x2="62"  y2="125" stroke="#3a7a3a" stroke-width="3" stroke-linecap="round"/>
+        <line x1="100" y1="175" x2="100" y2="110" stroke="#3a7a3a" stroke-width="3" stroke-linecap="round"/>
+        <line x1="120" y1="175" x2="138" y2="125" stroke="#3a7a3a" stroke-width="3" stroke-linecap="round"/>
+        <line x1="74"  y1="175" x2="56"  y2="140" stroke="#3a7a3a" stroke-width="3" stroke-linecap="round"/>
+        <line x1="126" y1="175" x2="144" y2="140" stroke="#3a7a3a" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- ── LEAVES ── -->
+        <ellipse cx="70"  cy="152" rx="16" ry="6" fill="#4a8e4a" transform="rotate(-30 70 152)"/>
+        <ellipse cx="130" cy="148" rx="16" ry="6" fill="#4a8e4a" transform="rotate(30 130 148)"/>
+        <ellipse cx="90"  cy="140" rx="14" ry="5" fill="#3a7a3a" transform="rotate(-20 90 140)"/>
+        <ellipse cx="110" cy="138" rx="14" ry="5" fill="#3a7a3a" transform="rotate(20 110 138)"/>
+
+        <!-- ── RED FLOWERS (middle) ── -->
+        <!-- Left red flower -->
+        <g transform="translate(62,118)">
+          <circle cx="-10" cy="0"  r="10" fill="#e74c3c"/>
+          <circle cx="10"  cy="0"  r="10" fill="#e74c3c"/>
+          <circle cx="0"   cy="-10" r="10" fill="#e74c3c"/>
+          <circle cx="0"   cy="10"  r="10" fill="#e74c3c"/>
+          <circle cx="-7"  cy="-7"  r="10" fill="#e74c3c"/>
+          <circle cx="7"   cy="-7"  r="10" fill="#e74c3c"/>
+          <circle cx="0"   cy="0"   r="11" fill="#fff"/>
+          <circle cx="0"   cy="0"   r="5"  fill="#f4d03f"/>
+        </g>
+        <!-- Center red flower -->
+        <g transform="translate(100,104)">
+          <circle cx="-11" cy="0"  r="11" fill="#c0392b"/>
+          <circle cx="11"  cy="0"  r="11" fill="#c0392b"/>
+          <circle cx="0"   cy="-11" r="11" fill="#c0392b"/>
+          <circle cx="0"   cy="11"  r="11" fill="#c0392b"/>
+          <circle cx="-8"  cy="-8"  r="11" fill="#c0392b"/>
+          <circle cx="8"   cy="-8"  r="11" fill="#c0392b"/>
+          <circle cx="0"   cy="0"   r="12" fill="#fff"/>
+          <circle cx="0"   cy="0"   r="5"  fill="#f4d03f"/>
+        </g>
+        <!-- Right red flower -->
+        <g transform="translate(138,118)">
+          <circle cx="-10" cy="0"  r="10" fill="#e74c3c"/>
+          <circle cx="10"  cy="0"  r="10" fill="#e74c3c"/>
+          <circle cx="0"   cy="-10" r="10" fill="#e74c3c"/>
+          <circle cx="0"   cy="10"  r="10" fill="#e74c3c"/>
+          <circle cx="-7"  cy="-7"  r="10" fill="#e74c3c"/>
+          <circle cx="7"   cy="-7"  r="10" fill="#e74c3c"/>
+          <circle cx="0"   cy="0"   r="11" fill="#fff"/>
+          <circle cx="0"   cy="0"   r="5"  fill="#f4d03f"/>
+        </g>
+
+        <!-- ── VASE ── -->
+        <!-- Vase body -->
+        <path d="M68 178 L64 230 Q64 245 100 248 Q136 245 136 230 L132 178Z" fill="#8b3020"/>
+        <!-- Vase neck -->
+        <rect x="62" y="172" width="76" height="12" rx="6" fill="#6e2418"/>
+        <!-- Vase highlight -->
+        <path d="M72 185 Q70 215 74 230" stroke="rgba(255,255,255,.15)" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <!-- Vase text "I LO" -->
+        <text x="100" y="218" text-anchor="middle" fill="rgba(255,255,255,.7)"
+              font-size="16" font-weight="800" font-family="Nunito,sans-serif"
+              font-style="italic">I💖U</text>
+      </svg>
+    </div>
+
+    <div class="player">
+      <div class="video-wrapper">
+        <div id="thumb-overlay">
+          <div class="play-hint">▶</div>
+        </div>
+        <div id="player"></div>
+      </div>
+
+      <div class="player-bar">
+        <div class="player-title">Masa ini, Nanti, dan Masa Indah Lainnya</div>
+        <div class="progress"><div class="progress-fill"></div></div>
+        <div class="player-controls">
+          <button id="skipBackBtn">⏮</button>
+          <button id="prevBtn">⏮</button>
+          <button id="playBtn" class="play-btn">▶</button>
+          <button id="nextBtn">⏭</button>
+          <button id="muteBtn">🔊</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <a class="back" href="surprise.html">← Back</a>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+  let player;
+  let progressInterval;
+  const videoID = 'vEAK0_h-rY8';
+  const overlay = document.getElementById('thumb-overlay');
+
+  // Set Thumbnail Otomatis
+  overlay.style.backgroundImage = `url('https://img.youtube.com/vi/${videoID}/maxresdefault.jpg')`;
+
+  function onYouTubeIframeAPIReady() {
+    player = new YT.Player('player', {
+      videoId: videoID,
+      playerVars: { 'autoplay': 0, 'controls': 0, 'rel': 0, 'modestbranding': 1, 'playsinline': 1 },
+      events: { 
+        'onStateChange': onPlayerStateChange,
+        'onReady': setupListeners
+      }
+    });
+  }
+
+  // Klik Thumbnail = Gambar Ilang, Video Jalan
+  overlay.addEventListener('click', function() {
+    this.style.display = 'none';
+    player.playVideo();
+  });
+
+  function onPlayerStateChange(event) {
+    const playBtn = document.getElementById('playBtn');
+    if (event.data === YT.PlayerState.PLAYING) {
+      playBtn.textContent = '⏸';
+      overlay.style.display = 'none'; // Sembunyiin overlay kalau diputar via tombol bawah
+      progressInterval = setInterval(updateProgress, 1000);
+    } else {
+      playBtn.textContent = '▶';
+      clearInterval(progressInterval);
+    }
+  }
+
+  function updateProgress() {
+    if (player && player.getDuration) {
+      const pct = (player.getCurrentTime() / player.getDuration()) * 100;
+      document.querySelector('.progress-fill').style.width = pct + '%';
+    }
+  }
+
+  function setupListeners() {
+    document.getElementById('playBtn').addEventListener('click', function() {
+      if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
+      else player.playVideo();
+    });
+
+    document.getElementById('skipBackBtn').addEventListener('click', () => player.seekTo(player.getCurrentTime() - 10));
+    document.getElementById('prevBtn').addEventListener('click', () => player.seekTo(player.getCurrentTime() - 30));
+    document.getElementById('nextBtn').addEventListener('click', () => player.seekTo(player.getCurrentTime() + 10));
+    
+    document.getElementById('muteBtn').addEventListener('click', function() {
+      if (player.isMuted()) { player.unMute(); this.textContent = '🔊'; }
+      else { player.mute(); this.textContent = '🔇'; }
+    });
+  }
+</script>
+
+<audio id="myAudio" loop>
+  <source src="music/music1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const audio = document.getElementById("myAudio");
+
+  // 1. CEK MEMORI: Ambil detik terakhir lagu dari browser
+  const savedTime = localStorage.getItem("audioTime");
+  if (savedTime) {
+    audio.currentTime = savedTime;
+  }
+
+  // 2. SIMPAN POSISI: Tiap 1 detik, catat posisi lagu
+  setInterval(() => {
+    if (!audio.paused) {
+      localStorage.setItem("audioTime", audio.currentTime);
+    }
+  }, 1000);
+
+  // 3. JALANKAN: Musik mulai pas user klik di mana saja (Syarat Browser)
+  document.addEventListener('click', function() {
+    if (audio.paused) {
+      audio.volume = 0.5; // Volume 50%
+      audio.play().catch(err => console.log("Musik belum bisa jalan: ", err));
+    }
+  }, { once: true });
+</script>
+</body>
+</html>

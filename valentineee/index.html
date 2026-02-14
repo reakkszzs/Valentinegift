@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Happy Valentines Day</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  height:100%;
+  background:#7a2e1e;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Nunito',sans-serif;
+}
+.card{
+  background:#fff;
+  border-radius:20px;
+  padding:50px 60px 50px;
+  text-align:center;
+  width:min(660px,92vw);
+  box-shadow:0 6px 40px rgba(0,0,0,.35);
+}
+h1{
+  font-family:'Fredoka One',cursive;
+  color:#c0392b;
+  font-size:clamp(28px,5.5vw,46px);
+  text-transform:uppercase;
+  letter-spacing:2px;
+  margin-bottom:10px;
+  line-height:1.1;
+}
+.sub{
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:#aaa;
+  margin-bottom:40px;
+  font-weight:700;
+}
+/* Gift box */
+.gift{
+  width:clamp(160px,32vw,210px);
+  height:clamp(160px,32vw,210px);
+  margin:0 auto;
+  cursor:pointer;
+  display:block;
+  animation:float 3s ease-in-out infinite;
+  filter:drop-shadow(0 8px 16px rgba(192,57,43,.3));
+  transition:filter .2s;
+}
+.gift:hover{filter:drop-shadow(0 12px 24px rgba(192,57,43,.5));}
+.gift:active{transform:scale(.94);animation:none;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+/* Confetti */
+#cf{position:fixed;inset:0;pointer-events:none;z-index:99;}
+.cp{position:absolute;top:-10px;animation:fall linear forwards;}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Happy Valentines Day!</h1>
+  <p class="sub">Klik giftnya dibawah sayang yaaa</p>
+
+  <svg class="gift" onclick="go()" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+    <!-- Heart-shaped box body -->
+    <path d="M110 192 C110 192 22 148 22 90
+             C22 63 42 47 64 52
+             C79 55 92 67 110 84
+             C128 67 141 55 156 52
+             C178 47 198 63 198 90
+             C198 148 110 192 110 192Z"
+          fill="#f4a07a"/>
+    <!-- Highlight on heart -->
+    <path d="M46 70 C55 59 70 55 82 63
+             C73 68 65 77 60 89
+             C53 82 44 80 46 70Z"
+          fill="rgba(255,255,255,.25)"/>
+    <!-- Vertical ribbon -->
+    <rect x="101" y="48" width="18" height="147" rx="5" fill="#c0392b"/>
+    <!-- Horizontal ribbon -->
+    <rect x="20" y="100" width="180" height="18" rx="5" fill="#c0392b"/>
+    <!-- Bow left loop -->
+    <path d="M110 58 C110 58 82 72 68 58 C58 48 66 36 80 42 C90 46 102 54 110 58Z"
+          fill="#c0392b"/>
+    <path d="M110 58 C110 58 82 72 68 58 C58 48 66 36 80 42 C90 46 102 54 110 58Z"
+          fill="#9b1c1c" opacity=".5"/>
+    <!-- Bow right loop -->
+    <path d="M110 58 C110 58 138 72 152 58 C162 48 154 36 140 42 C130 46 118 54 110 58Z"
+          fill="#c0392b"/>
+    <path d="M110 58 C110 58 138 72 152 58 C162 48 154 36 140 42 C130 46 118 54 110 58Z"
+          fill="#9b1c1c" opacity=".5"/>
+    <!-- Bow knot center -->
+    <ellipse cx="110" cy="60" rx="16" ry="14" fill="#e74c3c"/>
+    <ellipse cx="110" cy="59" rx="9" ry="8" fill="#9b1c1c"/>
+    <!-- Bow tails -->
+    <path d="M104 66 C100 76 92 82 88 90" stroke="#c0392b" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <path d="M116 66 C120 76 128 82 132 90" stroke="#c0392b" stroke-width="8" stroke-linecap="round" fill="none"/>
+  </svg>
+</div>
+
+<div id="cf"></div>
+<script>
+function go(){
+  const c=document.getElementById('cf');
+  const cols=['#e74c3c','#f39c12','#2ecc71','#3498db','#9b59b6','#f1c40f','#e91e63','#1abc9c'];
+  for(let i=0;i<90;i++){
+    const d=document.createElement('div');
+    d.className='cp';
+    const s=6+Math.random()*10;
+    d.style.cssText=`left:${Math.random()*100}vw;width:${s}px;height:${s}px;
+      background:${cols[i%cols.length]};border-radius:${Math.random()>.5?'50%':'2px'};
+      animation:fall ${1.3+Math.random()*1.8}s ${Math.random()*0.5}s linear forwards;`;
+    c.appendChild(d);
+  }
+  setTimeout(()=>location.href='surprise.html',600);
+}
+</script>
+</body>
+
+<audio id="myAudio" loop>
+  <source src="music/music1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const audio = document.getElementById("myAudio");
+
+  // 1. CEK MEMORI: Ambil detik terakhir lagu dari browser
+  const savedTime = localStorage.getItem("audioTime");
+  if (savedTime) {
+    audio.currentTime = savedTime;
+  }
+
+  // 2. SIMPAN POSISI: Tiap 1 detik, catat posisi lagu
+  setInterval(() => {
+    if (!audio.paused) {
+      localStorage.setItem("audioTime", audio.currentTime);
+    }
+  }, 1000);
+
+  // 3. JALANKAN: Musik mulai pas user klik di mana saja (Syarat Browser)
+  document.addEventListener('click', function() {
+    if (audio.paused) {
+      audio.volume = 0.5; // Volume 50%
+      audio.play().catch(err => console.log("Musik belum bisa jalan: ", err));
+    }
+  }, { once: true });
+</script>
+</html>

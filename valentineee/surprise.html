@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Presents For You</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  min-height:100%;
+  background:#7a2e1e;
+  display:flex;align-items:center;justify-content:center;
+  padding:24px 16px;
+  font-family:'Nunito',sans-serif;
+}
+.card{
+  background:#fff;
+  border-radius:20px;
+  padding:52px 44px 48px;
+  text-align:center;
+  width:min(660px,92vw);
+  box-shadow:0 6px 40px rgba(0,0,0,.35);
+}
+h1{
+  font-family:'Fredoka One',cursive;
+  color:#c0392b;
+  font-size:clamp(26px,5vw,42px);
+  text-transform:uppercase;
+  letter-spacing:2px;
+  margin-bottom:8px;
+}
+.sub{
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  color:#aaa;font-weight:700;margin-bottom:40px;
+}
+.row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  max-width:500px;
+  margin:0 auto;
+}
+.btn{
+  background:#7a3020;
+  border:none;border-radius:14px;
+  aspect-ratio:1;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;
+  transition:transform .18s,box-shadow .18s;
+  text-decoration:none;
+}
+.btn:hover{transform:translateY(-5px);box-shadow:0 10px 26px rgba(0,0,0,.3);}
+.btn:active{transform:scale(.95);}
+.btn svg{width:85%;height:85%;}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Presents For You</h1>
+  <p class="sub">Click any button to open</p>
+  <div class="row">
+
+    <!-- PHOTOS: two polaroids overlapping -->
+    <a class="btn" href="pictures.html">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <!-- back polaroid (tilted left) -->
+        <g transform="rotate(-12 48 52)">
+          <rect x="14" y="20" width="48" height="54" rx="3" fill="#ede8df"/>
+          <rect x="16" y="22" width="44" height="32" rx="2" fill="#a8c8e0"/>
+          <!-- simple landscape in photo -->
+          <rect x="16" y="38" width="44" height="16" fill="#7ab87a"/>
+          <circle cx="24" cy="28" r="5" fill="#ffe066" opacity=".7"/>
+          <!-- heart sticker on photo -->
+          <path d="M46 26 C46 24 44 22 42 24 C40 22 38 24 38 26 C38 28 42 32 42 32 C42 32 46 28 46 26Z" fill="#e74c3c"/>
+          <rect x="16" y="54" width="44" height="18" fill="#d4c8bc"/>
+        </g>
+        <!-- front polaroid (tilted right) -->
+        <g transform="rotate(8 52 50)">
+          <rect x="26" y="16" width="50" height="56" rx="3" fill="#fff"/>
+          <rect x="28" y="18" width="46" height="34" rx="2" fill="#a8c8e0"/>
+          <rect x="28" y="35" width="46" height="17" fill="#7ab87a"/>
+          <circle cx="36" cy="25" r="5" fill="#ffe066" opacity=".7"/>
+          <!-- heart in photo center -->
+          <path d="M54 28 C54 25 51 23 48 26 C45 23 42 25 42 28 C42 31 48 36 48 36 C48 36 54 31 54 28Z" fill="#e74c3c"/>
+          <rect x="28" y="52" width="46" height="18" fill="#e8e0d8"/>
+          <!-- small heart on white area -->
+          <path d="M54 60 C54 58 52 57 50 59 C48 57 46 58 46 60 C46 62 50 65 50 65 C50 65 54 62 54 60Z" fill="#e74c3c" opacity=".7"/>
+        </g>
+      </svg>
+    </a>
+
+    <!-- LOVE SONG: two CDs -->
+    <a class="btn" href="flowers.html">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <!-- back CD (smaller, right) -->
+        <circle cx="62" cy="60" r="22" fill="#e0dcd4"/>
+        <circle cx="62" cy="60" r="16" fill="#d4d0c8"/>
+        <circle cx="62" cy="60" r="5" fill="#fff"/>
+        <!-- front CD (larger, left) -->
+        <circle cx="40" cy="50" r="30" fill="#d8d4cc"/>
+        <!-- rainbow shine on CD -->
+        <path d="M16 40 Q20 28 34 22" stroke="rgba(255,100,100,.3)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M14 46 Q16 32 28 24" stroke="rgba(100,180,255,.3)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="40" cy="50" r="22" fill="#ccc8c0"/>
+        <circle cx="40" cy="50" r="8" fill="#fff"/>
+        <!-- CD labels -->
+        <text x="40" y="44" text-anchor="middle" fill="#7a2e1e" font-size="7" font-weight="800" font-family="Nunito,sans-serif">I ♥ U</text>
+        <text x="40" y="53" text-anchor="middle" fill="#7a2e1e" font-size="8" font-weight="900" font-family="Nunito,sans-serif">LOVE</text>
+        <text x="40" y="61" text-anchor="middle" fill="#7a2e1e" font-size="7" font-weight="700" font-family="Nunito,sans-serif">SONG</text>
+        <text x="40" y="69" text-anchor="middle" fill="#7a2e1e" font-size="6" font-family="Nunito,sans-serif">1990</text>
+        <!-- heart on small CD -->
+        <path d="M66 58 C66 56 64 55 62 57 C60 55 58 56 58 58 C58 60 62 63 62 63 C62 63 66 60 66 58Z" fill="#c0392b"/>
+      </svg>
+    </a>
+
+    <!-- LOVE LETTER: two envelopes with letter -->
+    <a class="btn" href="letter.html">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <!-- back envelope (tilted) -->
+        <g transform="rotate(-6 42 58)">
+          <rect x="8" y="34" width="54" height="40" rx="5" fill="#f4c8a0"/>
+          <polygon points="8,34 35,58 62,34" fill="#e8b088"/>
+          <polygon points="8,74 35,58 62,74" fill="#f0b890"/>
+          <!-- letter peeking out -->
+          <rect x="14" y="18" width="42" height="36" rx="3" fill="#fff"/>
+          <path d="M22 28 C22 25 19 23 19 26 C17 23 14 25 16 28 C16 31 19 33 19 33 C19 33 22 31 22 28Z" fill="#e74c3c"/>
+          <line x1="24" y1="33" x2="46" y2="33" stroke="#eee" stroke-width="1.5"/>
+          <line x1="24" y1="38" x2="46" y2="38" stroke="#eee" stroke-width="1.5"/>
+        </g>
+        <!-- front envelope -->
+        <g transform="rotate(5 60 56)">
+          <rect x="32" y="40" width="54" height="40" rx="5" fill="#e8b088"/>
+          <polygon points="32,40 59,62 86,40" fill="#d4987a"/>
+          <polygon points="32,80 59,62 86,80" fill="#e0a880"/>
+          <!-- heart wax seal -->
+          <path d="M59 72 C59 72 52 65 52 61 C52 58 54 57 59 61 C64 57 66 58 66 61 C66 65 59 72 59 72Z" fill="#c0392b"/>
+        </g>
+      </svg>
+    </a>
+
+  </div>
+</div>
+
+<audio id="myAudio" loop>
+  <source src="music/music1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const audio = document.getElementById("myAudio");
+
+  // 1. CEK MEMORI: Ambil detik terakhir lagu dari browser
+  const savedTime = localStorage.getItem("audioTime");
+  if (savedTime) {
+    audio.currentTime = savedTime;
+  }
+
+  // 2. SIMPAN POSISI: Tiap 1 detik, catat posisi lagu
+  setInterval(() => {
+    if (!audio.paused) {
+      localStorage.setItem("audioTime", audio.currentTime);
+    }
+  }, 1000);
+
+  // 3. JALANKAN: Musik mulai pas user klik di mana saja (Syarat Browser)
+  document.addEventListener('click', function() {
+    if (audio.paused) {
+      audio.volume = 0.5; // Volume 50%
+      audio.play().catch(err => console.log("Musik belum bisa jalan: ", err));
+    }
+  }, { once: true });
+</script>
+</body>
+</html>
